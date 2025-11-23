@@ -1,0 +1,7 @@
+source 'https://supermarket.chef.io'
+
+metadata
+
+cookbook 'docker_install', path: '../docker_install'
+cookbook 'db_layer', path: '../db_layer'
+cookbook 'web_layer', path: '../web_layer'

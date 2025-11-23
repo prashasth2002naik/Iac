@@ -1,0 +1,23 @@
+
+PLAY [lampserver] **************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [172.18.181.49]
+ok: [172.18.181.80]
+
+TASK [install lamp stack] ******************************************************
+ok: [172.18.181.49]
+ok: [172.18.181.80]
+
+TASK [start apache service] ****************************************************
+ok: [172.18.181.49]
+ok: [172.18.181.80]
+
+TASK [start mysql service] *****************************************************
+fatal: [172.18.181.49]: FAILED! => {"changed": false, "msg": "Unable to start service mysql: Job for mysql.service failed because the control process exited with error code.\nSee \"systemctl status mysql.service\" and \"journalctl -xeu mysql.service\" for details.\n"}
+fatal: [172.18.181.80]: FAILED! => {"changed": false, "msg": "Unable to start service mysql: Job for mysql.service failed because the control process exited with error code.\nSee \"systemctl status mysql.service\" and \"journalctl -xeu mysql.service\" for details.\n"}
+
+PLAY RECAP *********************************************************************
+172.18.181.49              : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+172.18.181.80              : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

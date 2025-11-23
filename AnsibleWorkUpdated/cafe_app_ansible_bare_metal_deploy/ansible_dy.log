@@ -1,0 +1,27 @@
+
+PLAY [Deploy Cafe App on Bare Metal] *******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [172.18.181.49]
+ok: [172.18.181.80]
+
+TASK [mysql : Update apt cache] ************************************************
+changed: [172.18.181.49]
+changed: [172.18.181.80]
+
+TASK [mysql : Install MySQL server and client] *********************************
+ok: [172.18.181.49] => (item=mysql-server)
+ok: [172.18.181.80] => (item=mysql-server)
+changed: [172.18.181.49] => (item=mysql-client)
+changed: [172.18.181.80] => (item=mysql-client)
+changed: [172.18.181.49] => (item=python3-pymysql)
+changed: [172.18.181.80] => (item=python3-pymysql)
+
+TASK [mysql : Ensure MySQL service is enabled and started] *********************
+fatal: [172.18.181.49]: FAILED! => {"changed": false, "msg": "Unable to start service mysql: Job for mysql.service failed because the control process exited with error code.\nSee \"systemctl status mysql.service\" and \"journalctl -xeu mysql.service\" for details.\n"}
+fatal: [172.18.181.80]: FAILED! => {"changed": false, "msg": "Unable to start service mysql: Job for mysql.service failed because the control process exited with error code.\nSee \"systemctl status mysql.service\" and \"journalctl -xeu mysql.service\" for details.\n"}
+
+PLAY RECAP *********************************************************************
+172.18.181.49              : ok=3    changed=2    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+172.18.181.80              : ok=3    changed=2    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

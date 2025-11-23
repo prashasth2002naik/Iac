@@ -1,0 +1,70 @@
+<?php
+require_once __DIR__ . "/mompopcafe/getAppParameters.php";
+
+$mysqli = new mysqli($db_url, $db_user, $db_password, $db_name);
+
+if ($mysqli->connect_errno) {
+    die("Connection failed: " . $mysqli->connect_error);
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mom &amp; Pop Café Order History</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bodyStyle">
+
+<div id="header" class="mainHeader">
+    <hr>
+    <div class="center">Mom &amp; Pop Café</div>
+</div>
+
+<hr>
+<div class="topnav">
+    <a href="index.php">Home</a>
+    <a href="menu.php">Menu</a>
+    <a href="orderHistory.php" class="active">Order History</a>
+</div>
+
+<div class="center">
+    <h3>Order History</h3>
+</div>
+
+<?php
+
+$sql = "SELECT order_id, order_date, customer_name, total_amount 
+        FROM order_history ORDER BY order_date DESC";
+
+$result = $mysqli->query($sql);
+
+if ($result && $result->num_rows > 0) {
+    echo "<table class='center'>";
+    echo "<tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Total</th></tr>";
+
+    while($row = $result->fetch_assoc()) {
+        echo "<tr>";
+        echo "<td>" . $row['order_id'] . "</td>";
+        echo "<td>" . $row['order_date'] . "</td>";
+        echo "<td>" . $row['customer_name'] . "</td>";
+        echo "<td>$" . number_format($row['total_amount'], 2) . "</td>";
+        echo "</tr>";
+    }
+
+    echo "</table>";
+} else {
+    echo "<p class='center'>There are no orders yet.</p>";
+}
+
+$mysqli->close();
+?>
+
+<div class="center">
+    <h5>&copy; 2019, Amazon Web Services, Inc. or its Affiliates. All rights reserved.</h5>
+</div>
+
+</body>
+</html>

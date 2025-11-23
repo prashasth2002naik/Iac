@@ -1,0 +1,4 @@
+[lampserver]
+172.18.181.49  ansible_ssh_user=msis   
+172.18.181.80  ansible_ssh_user=msis   
+
